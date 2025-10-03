@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <title>Tablero CONEVAL 2008-2018 — Google Charts</title>
+  <script type="text/javascript" src="https://www.gstatic.com/charts/loader.js"></script>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 16px; background:#f7f7f8; color:#222;}
+    h1 { font-size: 24px; margin-bottom: 6px; }
+    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .card { background: white; border-radius: 8px; padding: 12px; box-shadow: 0 2px 6px rgba(0,0,0,0.08); }
+    .big { grid-column: span 2; }
+    .smalltable { max-height: 220px; overflow:auto; }
+    footer { margin-top: 18px; font-size: 12px; color:#666; }
+  </style>
+  <script type="text/javascript">
+    google.charts.load('current', {packages:['corechart','table','bar']});
+    google.charts.setOnLoadCallback(drawAll);
+
+    function drawAll() {
+      drawPobrezaColumns();
+      drawPersonasLine();
+      drawCarenciasBars();
+      drawBrechasGroupedBars();
+      drawEdadColumns();
+    }
+
+    // Dataset A - Pobreza % (2008 vs 2018)
+    function drawPobrezaColumns() {
+      var data = google.visualization.arrayToDataTable([
+        ['Indicador','2008','2018'],
+        ['Pobreza (%)', 44.4, 41.9],
+        ['Pobreza extrema (%)', 11.0, 7.4]
+      ]);
+      var options = {
+        title: 'Pobreza y pobreza extrema (%) — 2008 vs 2018',
+        vAxis: {format:'0.0'},
+        height: 360,
+        legend: { position: 'bottom' }
+      };
+      var chart = new google.visualization.ColumnChart(document.getElementById('chart_pobreza'));
+      chart.draw(data, options);
+
+      // tabla debajo
+      var table = new google.visualization.Table(document.getElementById('table_pobreza'));
+      table.draw(data, {showRowNumber: false, width:'100%'});
+    }
+
+    // Dataset B - Personas (millones)
+    function drawPersonasLine(){
+      var data = google.visualization.arrayToDataTable([
+        ['Año','Personas en pobreza (millones)','Personas en pobreza extrema (millones)'],
+        ['2008', 49.5, 12.3],
+        ['2018', 52.4, 9.3]
+      ]);
+      var options = {
+        title: 'Número de personas en pobreza y pobreza extrema (millones)',
+        curveType: 'function',
+        height: 340,
+        vAxis: {format:'0.0'}
+      };
+      var chart = new google.visualization.LineChart(document.getElementById('chart_personas'));
+      chart.draw(data, options);
+
+      var table = new google.visualization.Table(document.getElementById('table_personas'));
+      table.draw(data, {showRowNumber:true, width:'100%'});
+    }
+
+    // Dataset C - Carencias sociales (2008 vs 2018) - barras horizontales
+    function drawCarenciasBars(){
+      var data = google.visualization.arrayToDataTable([
+        ['Carencia','2008','2018'],
+        ['Rezago educativo', 21.9, 16.9],
+        ['Acceso a servicios de salud', 38.4, 16.2],
+        ['Acceso a seguridad social', 65.0, 57.3],
+        ['Calidad y espacios vivienda', 17.7, 11.1],
+        ['Acceso servicios básicos vivienda', 22.9, 19.8],
+        ['Acceso a la alimentación', 21.7, 20.4]
+      ]);
+      var options = {
+        title: 'Carencias sociales (%) 2008 vs 2018',
+        height: 400,
+        bars: 'horizontal',
+        legend: { position: 'bottom' },
+        vAxis: { textStyle: { fontSize: 11 } }
+      };
+      var chart = new google.charts.Bar(document.getElementById('chart_carencias'));
+      chart.draw(data, google.charts.Bar.convertOptions(options));
+
+      var table = new google.visualization.Table(document.getElementById('table_carencias'));
+      table.draw(data, {showRowNumber:false, width:'100%'});
+    }
+
+    // Dataset D - Brechas por grupo (2008 vs 2018) - barras agrupadas
+    function drawBrechasGroupedBars(){
+      var data = google.visualization.arrayToDataTable([
+        ['Grupo','2008','2018'],
+        ['Zonas rurales',62.5,55.3],
+        ['Zonas urbanas',38.9,37.6],
+        ['Hablantes de lengua indígena',76.0,74.9],
+        ['No hablantes de lengua indígena',41.4,39.4],
+        ['Mujeres',44.6,42.4],
+        ['Hombres',44.0,41.4]
+      ]);
+      var options = {
+        title: 'Pobreza por grupos y territorio (2008 vs 2018)',
+        height: 420,
+        legend: { position: 'bottom' },
+        vAxis: { format:'0' }
+      };
+      var chart = new google.visualization.ColumnChart(document.getElementById('chart_brechas'));
+      chart.draw(data, options);
+
+      var table = new google.visualization.Table(document.getElementById('table_brechas'));
+      table.draw(data, {showRowNumber:false, width:'100%'});
+    }
+
+    // Dataset E - Pobreza por edad (2008 vs 2018)
+    function drawEdadColumns(){
+      var data = google.visualization.arrayToDataTable([
+        ['Grupo de edad','2008','2018'],
+        ['Menores de 18',53.3,49.6],
+        ['12-29 años',43.0,42.4],
+        ['Adultos mayores 65+',44.9,41.1]
+      ]);
+      var options = {
+        title: 'Pobreza por grupo de edad (2008 vs 2018)',
+        height: 340,
+        legend: { position: 'bottom' }
+      };
+      var chart = new google.visualization.ColumnChart(document.getElementById('chart_edad'));
+      chart.draw(data, options);
+
+      var table = new google.visualization.Table(document.getElementById('table_edad'));
+      table.draw(data, {showRowNumber:false, width:'100%'});
+    }
+
+    // Redibuja en resize
+    window.addEventListener('resize', drawAll);
+  </script>
+</head>
+<body>
+  <h1>Tablero: 10 años de medición de pobreza en México (2008 - 2018) — CONEVAL</h1>
+  <p>Fuente: CONEVAL (2019). <em>10 años de medición de pobreza en México, avances y retos en política social</em>.</p>
+
+  <div class="grid">
+    <div class="card big">
+      <div id="chart_pobreza"></div>
+      <div id="table_pobreza" class="smalltable"></div>
+    </div>
+
+    <div class="card">
+      <div id="chart_personas"></div>
+      <div id="table_personas" class="smalltable"></div>
+    </div>
+
+    <div class="card">
+      <div id="chart_carencias"></div>
+      <div id="table_carencias" class="smalltable"></div>
+    </div>
+
+    <div class="card">
+      <div id="chart_brechas"></div>
+      <div id="table_brechas" class="smalltable"></div>
+    </div>
+
+    <div class="card big">
+      <div id="chart_edad"></div>
+      <div id="table_edad" class="smalltable"></div>
+    </div>
+  </div>
+
+  <footer>
+    Diseño: Tablero de práctica con Google Charts. Datos extraídos de CONEVAL (2019). Asegúrate de citar el PDF en tu entrega.
+  </footer>
+</body>
+</html>
